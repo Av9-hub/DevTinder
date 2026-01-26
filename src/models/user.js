@@ -47,7 +47,11 @@ const userSchema= new mongoose.Schema({
     },
     age:{
         type:Number,
-        min:[18,'Must be at least 18, got {VALUE}']
+        min:[18,'Must be at least 18, got {VALUE}'],
+        validate:{
+            validator:Number.isInteger,
+            message:"Must bs integer"
+        }
     },
     gender:{
         type:String,
@@ -93,8 +97,14 @@ const userSchema= new mongoose.Schema({
     },
     googleId:{
         type:String,
+    },
+    passwordResetToken:{
+        type:String,
+        index:true,
+    },
+    passwordResetExpiry:{
+        type:Date,
     }
-
 },
 {timestamps:true});
 

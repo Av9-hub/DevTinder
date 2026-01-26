@@ -38,7 +38,7 @@ const run = async (subject,body) => {
     "support@devtinderweb.online",
     subject,
     body
-  );
+  ); 
 
   try {
     return await sesClient.send(sendEmailCommand);

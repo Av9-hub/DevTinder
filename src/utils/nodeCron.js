@@ -5,7 +5,8 @@ const sendEmail=require("../utils/sendEmail")
 
 const task=cron.schedule('0 8 * * *',async()=>{
     try{
-         const today=new Date();
+        const {firstName}=req.user;
+        const today=new Date();
         const yesterday=subDays(today,1);
         const startOfYesterday=startOfDay(yesterday);
         const endOfYesterday=endOfDay(yesterday);
@@ -18,7 +19,8 @@ const task=cron.schedule('0 8 * * *',async()=>{
         const uniqueGmail=[...new Set(yesterdayRequest.map(request=>request.toUserId.gmail))];
         
         for(const gmail of uniqueGmail){
-            try{const email=await sendEmail.run("Request receieved (interested to you) "+gmail,"This person interested to you. Pending request since yesterday.. Please review it");
+            try{
+            const email=await sendEmail.run("Request receieved! (interested to you) "+gmail,"This person interested to "+ firstName+". Pending request since yesterday.. Please review it");
             console.log(email);
             }
             catch(err){
