@@ -32,7 +32,10 @@ const chatRouter = require("./routes/chat");
 // app.use(cors(dynamicCorsOptions));
 task.start();
 app.use(cors({
-    origin:'http://localhost:5173',
+    origin:[
+    'http://localhost:5173',
+    'https://devtinder-web-xi12.onrender.com'
+    ],
     credentials:true
 }));
 
