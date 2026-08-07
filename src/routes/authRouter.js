@@ -11,6 +11,7 @@ const crypto=require("crypto")
 
 //file name not need to be same as router name
 
+const isProduction = process.env.NODE_ENV === "production";
 authRouter.post("/signUp",async (req,res)=>{
     try{
         //validate data->CreateUser
@@ -32,7 +33,12 @@ authRouter.post("/signUp",async (req,res)=>{
 
         const savedUser=await user.save();
         const token=await savedUser.JWTtoken();
-        res.cookie("token",token,{expires:new Date(Date.now()+24*3600000)});
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? "none" : "lax",
+            expires: new Date(Date.now() + 24 * 3600000),
+        });
         res.json({message:"Data Saved Successfully",data:savedUser});
         
         
@@ -60,7 +66,12 @@ authRouter.post("/login",async (req,res)=>{
                 throw new Error("Invalid Password. ");
             }
                 const token=await savedUser.JWTtoken();
-                res.cookie("token",token,{expires:new Date(Date.now()+24*3600000)});
+                res.cookie("token", token, {
+                    httpOnly: true,
+                    secure: isProduction,
+                    sameSite: isProduction ? "none" : "lax",
+                    expires: new Date(Date.now() + 24 * 3600000),
+                });
                 res.send(savedUser);
         
         }
@@ -70,8 +81,13 @@ authRouter.post("/login",async (req,res)=>{
 })
 
 authRouter.post("/logout",(req,res)=>{
-    res.cookie("token",null,{expires:new Date(Date.now())});
-    res.send("logout successfully..");
+        res.cookie("token", "", {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        expires: new Date(0),
+    });
+        res.send("logout successfully..");
 })
 
 authRouter.post("/auth/google",googleAuth);

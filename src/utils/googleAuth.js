@@ -1,4 +1,6 @@
 const User=require("../models/user")
+
+const isProduction = process.env.NODE_ENV === "production";
 const googleAuth=async(req,res)=>{
     try{
         const {email,name,picture,sub}=req.body;
@@ -22,7 +24,12 @@ const googleAuth=async(req,res)=>{
             savedUser=await user.save();
         }
         const token=await savedUser.JWTtoken();
-         res.cookie("token",token,{expires:new Date(Date.now()+24*3600000)});
+         res.cookie("token", token, {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? "none" : "lax",
+            expires: new Date(Date.now() + 24 * 3600000),
+        });
          res.json({message:"Data ",data:savedUser});
     }
     catch(err){
