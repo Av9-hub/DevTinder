@@ -2,7 +2,15 @@ require("dotenv").config();
 const express=require('express');
 const connectDB=require('./config/database');
 const app=express(); //initializes a new instance of express application
+
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok"
+    });
+});
+
 const cookieParser=require("cookie-parser");
+
 
 const paymentRouter=require('./routes/payment')
 const authRouter=require("./routes/authRouter")
