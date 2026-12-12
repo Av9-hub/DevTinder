@@ -14,11 +14,13 @@ userRouter.get("/user/requests/receieved",userAuthCheck,async (req, res)=>{
         status:"interested"
     }).populate("fromUserId",USER_BIO_STR);
     //["firstName","lastName","age","gender","about"]
-    
+        const validRequests = connectionRequests.filter(
+        request => request.fromUserId !== null
+    );
 
     res.json({
         message:"Data successfully fetched",
-        connectionRequests
+        connectionRequests: validRequests
     })}
     catch(err){
         req.statusCode(400).send("ERROR! "+err.message);
@@ -42,14 +44,19 @@ userRouter.get("/user/connections",userAuthCheck,async(req,res)=>{
     .populate("fromUserId",USER_BIO_STR)
     .populate("toUserId",USER_BIO_STR);
 
-    const data=connectionRequest.map(key=>{
-        if(key.fromUserId._id.toString()===loggedInUser._id.toString()){
+    const data = connectionRequest
+    .filter(key => key.fromUserId && key.toUserId)
+    .map(key => {
+        if (key.fromUserId._id.toString() === loggedInUser._id.toString()) {
             return key.toUserId;
         }
+
         return key.fromUserId;
     }
+    
         
     )
+    console.log(data);
     res.json({data});
 }
 catch(err){

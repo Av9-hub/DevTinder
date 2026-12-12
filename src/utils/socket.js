@@ -12,7 +12,7 @@ const initializeSocket=(server)=>{
         
         socket.on("joinChat",({firstName,userId,targetUserId})=>{
             const roomId=[userId,targetUserId].sort().join("$");
-            console.log(firstName+" joined room: "+roomId);
+            // console.log(firstName+" joined room: "+roomId);
             socket.join(roomId);
         });
 

@@ -42,12 +42,12 @@ requestRouter.post("/request/send/:status/:toUserId",userAuthCheck,async(req,res
         })
 
         const data=await connectionRequest.save();
-        console.log(data);
-        const emailRes=await sendEmail.run(
-            "Friend request from"+req.user.firstName,
-            req.user.firstName+", "+status+ " to "+toUser.firstName
-        );
-        console.log(emailRes);
+        // console.log(data);
+        // const emailRes=await sendEmail.run(
+        //     "Friend request from"+req.user.firstName,
+        //     req.user.firstName+", "+status+ " to "+toUser.firstName
+        // );
+        // console.log(emailRes);
         res.json({
             message:
             req.user.firstName+", "+status+ " to "+toUser.firstName,
